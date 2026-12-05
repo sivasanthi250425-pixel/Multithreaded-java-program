@@ -1,0 +1,54 @@
+
+class Race extends Thread {
+
+    static boolean winnerDeclared = false;
+
+    int delay;
+
+    Race(String name, int delay) {
+        super(name);
+        this.delay = delay;
+    }
+
+    public void run() {
+
+        for (int i = 1; i <= 10; i++) {
+
+            System.out.println(getName() + " : " + i);
+
+            try {
+                Thread.sleep(delay);
+            }
+            catch (InterruptedException e) {
+                System.out.println(e);
+                return;
+            }
+        }
+
+        declareWinner();
+
+        System.out.println(getName() + " Finished!");
+    }
+
+    static synchronized void declareWinner() {
+
+        if (winnerDeclared == false) {
+
+            winnerDeclared = true;
+
+            System.out.println(
+                Thread.currentThread().getName()
+                + " Wins the Race!"
+            );
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Race runnerA = new Race("Runner A", 500);
+        Race runnerB = new Race("Runner B", 500);
+
+        runnerA.start();
+        runnerB.start();
+    }
+}
